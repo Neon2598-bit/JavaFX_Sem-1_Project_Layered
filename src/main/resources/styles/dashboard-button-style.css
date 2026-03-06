@@ -1,0 +1,169 @@
+/* Modern Cool Button Styles for Dashboard */
+
+.button {
+    -fx-background-color: linear-gradient(to right, #2D1B69, #6B46C1, #9333EA);
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: rgba(139, 92, 246, 0.3);
+    -fx-border-width: 2;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.4), 15, 0.3, 0, 5);
+    -fx-padding: 15 20 15 20;
+    -fx-alignment: CENTER_LEFT;
+    -fx-text-alignment: LEFT;
+    -fx-transition: all 0.3s ease;
+}
+
+/* Hover Effect - Glowing and Lifting */
+.button:hover {
+    -fx-background-color: linear-gradient(to right, #3B1F8C, #7C3AED, #A855F7);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(167, 139, 250, 0.8), 25, 0.5, 0, 8);
+    -fx-border-color: rgba(167, 139, 250, 0.6);
+    -fx-translate-x: 5;
+}
+
+/* Pressed Effect */
+.button:pressed {
+    -fx-background-color: linear-gradient(to right, #1E1247, #5B21B6, #7E22CE);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.6), 10, 0.2, 0, 3);
+    -fx-translate-x: 2;
+}
+
+/* Focus Effect */
+.button:focused {
+    -fx-border-color: rgba(196, 181, 253, 0.8);
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(167, 139, 250, 0.9), 20, 0.6, 0, 6);
+}
+
+/* Alternative Style Variations */
+
+/* Style 1: Neon Glow Buttons */
+.button-neon {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: linear-gradient(to right, #8B5CF6, #EC4899);
+    -fx-border-width: 2.5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(236, 72, 153, 0.6), 20, 0.4, 0, 0);
+}
+
+.button-neon:hover {
+    -fx-border-color: linear-gradient(to right, #A78BFA, #F472B6);
+    -fx-border-width: 3;
+    -fx-effect: innershadow(gaussian, rgba(236, 72, 153, 0.3), 10, 0.5, 0, 0),
+    dropshadow(gaussian, rgba(236, 72, 153, 1.0), 30, 0.7, 0, 0);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Style 2: Glassmorphism Buttons */
+.button-glass {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-width: 1.5;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.3, 0, 5);
+    -fx-backdrop-filter: blur(10px);
+}
+
+.button-glass:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-border-color: rgba(255, 255, 255, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.5), 20, 0.5, 0, 8);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/*!* Style 3: Animated Gradient Buttons *!*/
+/*.button-gradient {*/
+/*    -fx-background-color: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);*/
+/*    -fx-background-radius: 12;*/
+/*    -fx-border-radius: 12;*/
+/*    -fx-border-width: 0;*/
+/*    -fx-cursor: hand;*/
+/*    -fx-effect: dropshadow(gaussian, rgba(118, 75, 162, 0.5), 15, 0.4, 0, 6);*/
+/*}*/
+
+/*.button-gradient:hover {*/
+/*    -fx-background-color: linear-gradient(135deg, #764ba2 0%, #f093fb 50%, #667eea 100%);*/
+/*    -fx-effect: dropshadow(gaussian, rgba(240, 147, 251, 0.8), 25, 0.6, 0, 10);*/
+/*    -fx-scale-x: 1.08;*/
+/*    -fx-scale-y: 1.08;*/
+/*    -fx-translate-x: 8;*/
+/*}*/
+
+/* Style 4: Cyberpunk Buttons */
+.button-cyber {
+    -fx-background-color: #0a0e27;
+    -fx-background-radius: 0;
+    -fx-border-color: #00f0ff;
+    -fx-border-width: 2;
+    -fx-border-style: solid;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #00f0ff, 15, 0.5, 0, 0);
+}
+
+.button-cyber:hover {
+    -fx-background-color: rgba(0, 240, 255, 0.1);
+    -fx-border-color: #ff006e;
+    -fx-effect: dropshadow(gaussian, #ff006e, 25, 0.8, 0, 0);
+    -fx-translate-x: 5;
+    -fx-translate-y: -2;
+}
+
+/* Style 5: 3D Raised Buttons */
+.button-3d {
+    -fx-background-color: linear-gradient(to bottom, #8B5CF6, #6D28D9);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 0, 0, 0, 6);
+    -fx-translate-y: -4;
+}
+
+.button-3d:hover {
+    -fx-background-color: linear-gradient(to bottom, #A78BFA, #7C3AED);
+    -fx-translate-y: -6;
+    -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.6), 0, 0, 0, 10);
+}
+
+.button-3d:pressed {
+    -fx-translate-y: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 0, 0, 0, 2);
+}
+
+/* Quick Action Buttons Enhancement */
+.quick-action {
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.3, 0, 5);
+}
+
+.quick-action:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.6), 20, 0.6, 0, 8);
+    -fx-translate-y: -3;
+}
+
+/* Text Gradient Animation Effect */
+.gradient-text {
+    -fx-fill: linear-gradient(to right, #667eea, #764ba2, #f093fb);
+}
+
+/* Pulsing Animation Effect (use with CSS animations) */
+@keyframes pulse {
+    0%, 100% {
+        -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.4), 15, 0.3, 0, 5);
+    }
+    50% {
+        -fx-effect: dropshadow(gaussian, rgba(139, 92, 246, 0.8), 25, 0.6, 0, 8);
+    }
+}

@@ -1,0 +1,32 @@
+.glass-button {
+    -fx-background-color:
+            rgba(255, 255, 255, 0.15),
+            linear-gradient(to bottom right, rgba(255,255,255,0.25), rgba(255,255,255,0.05));
+    -fx-background-radius: 20px;
+    -fx-background-insets: 0, 1;
+    -fx-border-color: rgba(255,255,255,0.4);
+    -fx-border-radius: 20px;
+    -fx-border-width: 1.2px;
+
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.4), 15, 0.2, 0, 0);
+}
+
+.glass-button:hover {
+    -fx-background-color:
+            rgba(255, 255, 255, 0.25),
+            linear-gradient(to bottom right, rgba(255,255,255,0.35), rgba(255,255,255,0.10));
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.6), 20, 0.3, 0, 0);
+    -fx-cursor: hand;
+}
+
+.glass-button:pressed {
+    -fx-background-color:
+            rgba(255,255,255,0.20),
+            linear-gradient(to bottom right, rgba(255,255,255,0.30), rgba(255,255,255,0.10));
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.2, 0, 0);
+}

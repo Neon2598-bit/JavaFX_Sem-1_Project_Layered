@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: linear-gradient(to bottom right, #0F172A, #1E293B);" stylesheets="@../styles/inventory_style.css, @../styles/combo-box-style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.hnhhigland.controller.PaymentsPageFormController">
+
+    <!-- Main Container -->
+    <VBox spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+        </padding>
+
+        <!-- Header Section -->
+        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+            </padding>
+            <effect>
+                <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+            </effect>
+            <children>
+                <Label text="Payment Management" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="42.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#3B82F6" radius="20.0" spread="0.5" />
+                    </effect>
+                </Label>
+                <Label text="Manage payment records and transactions" textFill="#94A3B8">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+
+        <!-- Main Content Section -->
+        <HBox prefHeight="280.0" spacing="25.0">
+
+            <!-- Left Side - Payment Details Form -->
+            <VBox spacing="20.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+                </effect>
+
+                <Label text="Payment Information" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+
+                <!-- Payment Details Grid -->
+                <GridPane hgap="20.0" vgap="15.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="140.0" prefWidth="160.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="140.0" prefWidth="160.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+                    </columnConstraints>
+
+                    <!-- Row 0: Payment ID and Payment Type -->
+                    <Label text="Payment ID" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbPaymentID" editable="true" maxWidth="Infinity" prefHeight="40.0" promptText="Select ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Payment Type" textFill="#94A3B8" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbPaymentType" maxWidth="Infinity" prefHeight="40.0" promptText="Select Type" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px;" styleClass="custom-combo-box" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <!-- Row 1: Amount and Paid Amount -->
+                    <Label text="Amount" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtPaymentAmount" prefHeight="40.0" promptText="Payment Amount" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px; -fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Paid Amount" textFill="#94A3B8" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtPaidAmount" prefHeight="40.0" promptText="Paid Amount" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px; -fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                    <!-- Row 2: Pending Amount and Payment Date -->
+                    <Label text="Pending Amount" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtPendings" prefHeight="40.0" promptText="Pending Amount" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px; -fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Payment Date" textFill="#94A3B8" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <DatePicker fx:id="dtpPaymentDate" maxWidth="Infinity" prefHeight="40.0" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1;" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                    <!-- Row 3: Recorded By and Bill ID -->
+                    <Label text="Recorded By" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbUserID" maxWidth="Infinity" prefHeight="40.0" promptText="Select User ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px;" styleClass="custom-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <Label text="Bill ID" textFill="#94A3B8" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbBillID" maxWidth="Infinity" prefHeight="40.0" promptText="Select Bill ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px;" styleClass="custom-combo-box" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                    <!-- Row 4: Purchase ID and Expense ID -->
+                    <Label text="Purchase ID" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbPurchaseID" maxWidth="Infinity" prefHeight="40.0" promptText="Select Purchase ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px;" styleClass="custom-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+            </VBox>
+
+            <!-- Right Side - Action Buttons -->
+            <VBox prefWidth="250.0" spacing="15.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+                <padding>
+                    <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+                </effect>
+
+                <Label text="Actions" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+
+                <!-- Action Buttons -->
+                <VBox alignment="TOP_CENTER" spacing="12.0">
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnAddPaymentDetails" prefHeight="48.0" style="-fx-background-color: linear-gradient(to right, #10B981, #059669); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 13;" styleClass="glass-button" text="Add Payment">
+                        <effect>
+                            <DropShadow color="#10B98150" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnUpdatePaymentDetails" prefHeight="48.0" style="-fx-background-color: linear-gradient(to right, #3B82F6, #2563EB); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 13;" styleClass="glass-button" text="Update Payment">
+                        <effect>
+                            <DropShadow color="#3B82F650" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnSearchPaymentDetails" prefHeight="48.0" style="-fx-background-color: linear-gradient(to right, #8B5CF6, #7C3AED); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 13;" styleClass="glass-button" text="Search Payment">
+                        <effect>
+                            <DropShadow color="#8B5CF650" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnDeletePaymentDetails" prefHeight="48.0" style="-fx-background-color: linear-gradient(to right, #EF4444, #DC2626); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 13;" styleClass="glass-button" text="Delete Payment">
+                        <effect>
+                            <DropShadow color="#EF444450" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnClearFields" prefHeight="48.0" style="-fx-background-color: linear-gradient(to right, #64748B, #475569); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 13;" styleClass="glass-button" text="Clear Fields">
+                        <effect>
+                            <DropShadow color="#64748B50" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- Table View Section -->
+        <VBox spacing="15.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;" VBox.vgrow="ALWAYS">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <effect>
+                <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+            </effect>
+
+            <Label text="Payment Records" textFill="#FFFFFF">
+                <font>
+                    <Font name="System Bold" size="20.0" />
+                </font>
+            </Label>
+
+            <TableView fx:id="tblPayments" prefWidth="1134.0" style="-fx-background-color: #1E293B; -fx-background-radius: 10; -fx-border-color: #475569; -fx-border-radius: 10; -fx-border-width: 1;" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colPaymentID" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Payment ID" />
+                    <TableColumn fx:id="colPaymentType" prefWidth="130.0" style="-fx-alignment: CENTER;" text="Type" />
+                    <TableColumn fx:id="colPayAmount" prefWidth="110.0" style="-fx-alignment: CENTER;" text="Total Amount" />
+                    <TableColumn fx:id="colPaidAmount" prefWidth="110.0" style="-fx-alignment: CENTER;" text="Paid Amount" />
+                    <TableColumn fx:id="colPendingAmount" prefWidth="110.0" style="-fx-alignment: CENTER;" text="Pending" />
+                    <TableColumn fx:id="colPaymentDate" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Date" />
+                    <TableColumn fx:id="colUserID" prefWidth="90.0" style="-fx-alignment: CENTER;" text="User ID" />
+                    <TableColumn fx:id="colBillID" prefWidth="90.0" style="-fx-alignment: CENTER;" text="Bill ID" />
+                    <TableColumn fx:id="colPurchaseID" prefWidth="110.0" style="-fx-alignment: CENTER;" text="Purchase ID" />
+                </columns>
+            </TableView>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.hnhhigland.controller.AdminAuthDialogController"
+      spacing="15" style="-fx-background-color: #f5f5f5; -fx-background-radius: 10;">
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER">
+        <Label text="Admin Authentication" style="-fx-text-fill: #2c3e50; -fx-font-weight: bold;">
+            <font>
+                <Font size="18"/>
+            </font>
+        </Label>
+    </HBox>
+
+    <!-- Info Label -->
+    <Label text="Only the Owner can manage users" style="-fx-text-fill: #7f8c8d;" wrapText="true">
+        <font>
+            <Font size="12"/>
+        </font>
+    </Label>
+
+    <!-- Username Field -->
+    <VBox spacing="8">
+        <Label text="Owner Username:" style="-fx-text-fill: #34495e;">
+            <font>
+                <Font size="13"/>
+            </font>
+        </Label>
+        <TextField fx:id="txtUsername" promptText="Enter owner username"
+                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;">
+            <font>
+                <Font size="13"/>
+            </font>
+        </TextField>
+    </VBox>
+
+    <!-- Password Field -->
+    <VBox spacing="8">
+        <Label text="Owner Password:" style="-fx-text-fill: #34495e;">
+            <font>
+                <Font size="13"/>
+            </font>
+        </Label>
+        <PasswordField fx:id="txtPassword" promptText="Enter owner password"
+                       style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;">
+            <font>
+                <Font size="13"/>
+            </font>
+        </PasswordField>
+    </VBox>
+
+    <!-- Buttons -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="btnAuthenticate" text="Authenticate" onAction="#handleAuthenticate"
+                style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 8 20 8 20;">
+            <font>
+                <Font size="13" name="System Bold"/>
+            </font>
+        </Button>
+        <Button fx:id="btnCancel" text="Cancel" onAction="#handleCancel"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 8 20 8 20;">
+            <font>
+                <Font size="13"/>
+            </font>
+        </Button>
+    </HBox>
+</VBox>

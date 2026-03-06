@@ -1,0 +1,185 @@
+/* ===== TABLE VIEW STYLING ===== */
+.table-view {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 10;
+    -fx-border-color: #475569;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    /* IMPORTANT: Allow table to grow */
+    -fx-min-height: 200;
+    -fx-pref-height: -1; /* Use available space */
+}
+
+/* Table header styling */
+.table-view .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #334155, #1E293B);
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #475569;
+    -fx-border-width: 0 1 2 0;
+    -fx-padding: 12 8 12 8;
+}
+
+/* Remove right border from last column header */
+/* Note: JavaFX doesn't support :last-child, so target by column ID in FXML instead */
+
+.table-view .column-header .label {
+    -fx-text-fill: #E2E8F0;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: center-left;
+}
+
+/* Hover effect on column headers */
+.table-view .column-header:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+}
+
+/* Table rows styling */
+.table-view .table-row-cell {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+    -fx-padding: 8 0 8 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #0F172A;
+}
+
+/* Hover effect on rows */
+.table-view .table-row-cell:hover {
+    -fx-background-color: linear-gradient(to right, rgba(59, 130, 246, 0.15), rgba(99, 102, 241, 0.1));
+    -fx-cursor: hand;
+}
+
+/* Selected row styling */
+.table-view .table-row-cell:selected {
+    -fx-background-color: linear-gradient(to right, rgba(59, 130, 246, 0.3), rgba(99, 102, 241, 0.25));
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 0 0 0 3;
+}
+
+.table-view .table-row-cell:selected:hover {
+    -fx-background-color: linear-gradient(to right, rgba(59, 130, 246, 0.35), rgba(99, 102, 241, 0.3));
+}
+
+/* Table cell styling */
+.table-view .table-cell {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-padding: 10 8 10 8;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: normal;
+}
+
+/* Empty table placeholder */
+.table-view .placeholder .label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* Scrollbar styling */
+.table-view .scroll-bar:vertical {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 2;
+}
+
+.table-view .scroll-bar:horizontal {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-padding: 2;
+}
+
+.table-view .scroll-bar .thumb {
+    -fx-background-color: linear-gradient(to bottom, #475569, #334155);
+    -fx-background-radius: 6;
+}
+
+.table-view .scroll-bar .thumb:hover {
+    -fx-background-color: linear-gradient(to bottom, #3B82F6, #2563EB);
+}
+
+.table-view .scroll-bar .thumb:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+.table-view .scroll-bar .increment-button,
+.table-view .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.table-view .scroll-bar .increment-arrow,
+.table-view .scroll-bar .decrement-arrow {
+    -fx-background-color: #64748B;
+}
+
+/* Corner region where scrollbars meet */
+.table-view .corner {
+    -fx-background-color: #1E293B;
+}
+
+/* Focus border */
+.table-view:focused {
+    -fx-background-insets: 0;
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+/* Column resize line */
+.table-view .column-resize-line {
+    -fx-background-color: #3B82F6;
+    -fx-padding: 0 1 0 1;
+}
+
+/* Filler region (empty space in table) */
+.table-view .filler {
+    -fx-background-color: #1E293B;
+}
+
+/* Special styling for ID column cells */
+.table-view .table-cell.id-column {
+    -fx-text-fill: #3B82F6;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected .table-cell.id-column {
+    -fx-text-fill: #60A5FA;
+}
+
+/* ===== CONTEXT MENU (if you use right-click menu) ===== */
+.context-menu {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #3B82F6;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+    -fx-padding: 8 15 8 15;
+}
+
+.context-menu .menu-item:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.2);
+    -fx-text-fill: #FFFFFF;
+}
+
+#colDescription.table-column {
+    -fx-border-width: 0 0 2 0;
+}

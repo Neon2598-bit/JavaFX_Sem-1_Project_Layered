@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom right, #0F172A, #1E293B);" stylesheets="@../styles/table-style.css, @../styles/combo-box-style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.hnhhigland.controller.MonthlyProfitFormController">
+
+    <!-- Main Container that grows with window -->
+    <VBox spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        </padding>
+
+        <!-- Header Section -->
+        <VBox spacing="20.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <effect>
+                <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+            </effect>
+
+            <!-- Title -->
+            <HBox alignment="CENTER">
+                <Label text="Monthly Profit Report" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="32.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#3B82F6" radius="15.0" spread="0.4" />
+                    </effect>
+                </Label>
+            </HBox>
+
+            <!-- Month/Year Selection -->
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                <children>
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Select Month" textFill="#94A3B8">
+                                <font>
+                                    <Font name="System Bold" size="13.0" />
+                                </font>
+                            </Label>
+                            <ComboBox fx:id="cmbMonth" prefHeight="40.0" prefWidth="170.0" promptText="Month" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px; -fx-padding: 8;" styleClass="custom-combo-box" />
+                        </children>
+                    </VBox>
+
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Year" textFill="#94A3B8">
+                                <font>
+                                    <Font name="System Bold" size="13.0" />
+                                </font>
+                            </Label>
+                            <ComboBox fx:id="cmbYear" prefHeight="40.0" prefWidth="140.0" promptText="Year" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 14px; -fx-padding: 8;" styleClass="custom-combo-box" />
+                        </children>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS" />
+
+                    <Button fx:id="btnGenerate" prefHeight="40.0" prefWidth="160.0" style="-fx-background-color: linear-gradient(to right, #3B82F6, #2563EB); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 14;" text="Generate Report">
+                        <effect>
+                            <DropShadow color="#3B82F650" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button fx:id="btnPrint" prefHeight="40.0" prefWidth="140.0" style="-fx-background-color: linear-gradient(to right, #8B5CF6, #7C3AED); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 14;" text="Print/Export">
+                        <effect>
+                            <DropShadow color="#8B5CF650" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+                </children>
+            </HBox>
+
+            <!-- Summary Cards -->
+            <GridPane hgap="15.0" vgap="15.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="20.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="100.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+
+                <!-- Total Revenue Card -->
+                <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #2D3748, #1A202C); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);" GridPane.columnIndex="0">
+                    <padding>
+                        <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <StackPane prefHeight="35.0" prefWidth="35.0">
+                            <children>
+                                <javafx.scene.shape.Circle fill="#3B82F6" radius="17.5" />
+                            </children>
+                        </StackPane>
+                        <Label text="Total Revenue" textFill="#94A3B8">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblTotalRevenue" text="Rs. 0.00" textFill="#3B82F6">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Total Cost Card -->
+                <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #2D3748, #1A202C); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);" GridPane.columnIndex="1">
+                    <padding>
+                        <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <StackPane prefHeight="35.0" prefWidth="35.0">
+                            <children>
+                                <javafx.scene.shape.Circle fill="#F59E0B" radius="17.5" />
+                            </children>
+                        </StackPane>
+                        <Label text="Total COGS" textFill="#94A3B8">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblTotalCost" text="Rs. 0.00" textFill="#F59E0B">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Expenses Card -->
+                <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #2D3748, #1A202C); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);" GridPane.columnIndex="2">
+                    <padding>
+                        <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <StackPane prefHeight="35.0" prefWidth="35.0">
+                            <children>
+                                <javafx.scene.shape.Circle fill="#EF4444" radius="17.5" />
+                            </children>
+                        </StackPane>
+                        <Label text="Expenses" textFill="#94A3B8">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblTotalExpenses" text="Rs. 0.00" textFill="#EF4444">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Net Profit Card -->
+                <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #2D3748, #1A202C); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);" GridPane.columnIndex="3">
+                    <padding>
+                        <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <StackPane prefHeight="35.0" prefWidth="35.0">
+                            <children>
+                                <javafx.scene.shape.Circle fill="#10B981" radius="17.5" />
+                            </children>
+                        </StackPane>
+                        <Label text="Net Profit" textFill="#94A3B8">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblNetProfit" text="Rs. 0.00" textFill="#10B981">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <!-- Avg Daily Profit Card -->
+                <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to bottom right, #2D3748, #1A202C); -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 5);" GridPane.columnIndex="4">
+                    <padding>
+                        <Insets bottom="15.0" left="10.0" right="10.0" top="15.0" />
+                    </padding>
+                    <children>
+                        <StackPane prefHeight="35.0" prefWidth="35.0">
+                            <children>
+                                <javafx.scene.shape.Circle fill="#8B5CF6" radius="17.5" />
+                            </children>
+                        </StackPane>
+                        <Label text="Avg Daily Profit" textFill="#94A3B8">
+                            <font>
+                                <Font size="11.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblAvgDailyProfit" text="Rs. 0.00" textFill="#8B5CF6">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+            </GridPane>
+
+            <!-- Profit Margin and Best Day -->
+            <HBox alignment="CENTER" spacing="30.0" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 10; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 10;">
+                <padding>
+                    <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                </padding>
+                <children>
+                    <HBox alignment="CENTER" spacing="10.0">
+                        <Label text="Profit Margin:" textFill="#FFFFFF">
+                            <font>
+                                <Font name="System Bold" size="15.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblProfitMargin" text="0.00%" textFill="#10B981">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                            <effect>
+                                <DropShadow color="#10B981" radius="6.0" spread="0.2" />
+                            </effect>
+                        </Label>
+                    </HBox>
+
+                    <Separator orientation="VERTICAL" prefHeight="30.0" style="-fx-background-color: #475569;" />
+
+                    <HBox alignment="CENTER" spacing="10.0">
+                        <Label text="Best Profit Day:" textFill="#FFFFFF">
+                            <font>
+                                <Font name="System Bold" size="15.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="lblBestDay" text="-" textFill="#F59E0B">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                            <effect>
+                                <DropShadow color="#F59E0B" radius="6.0" spread="0.2" />
+                            </effect>
+                        </Label>
+                    </HBox>
+                </children>
+            </HBox>
+
+        </VBox>
+
+        <!-- Main Content Area -->
+        <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+
+            <!-- Daily Profit Breakdown -->
+            <VBox spacing="10.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+                </effect>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Daily Profit Analysis" textFill="#FFFFFF">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Label text="•" textFill="#3B82F6">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                        <Label text="Day-by-day breakdown" textFill="#94A3B8">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tblDailyProfit" style="-fx-background-color: #1E293B; -fx-background-radius: 10; -fx-border-color: #475569; -fx-border-width: 1; -fx-border-radius: 10;" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colDate" prefWidth="100.0" style="-fx-alignment: CENTER;" text="Date" />
+                        <TableColumn fx:id="colDay" prefWidth="90.0" style="-fx-alignment: CENTER;" text="Day" />
+                        <TableColumn fx:id="colRevenue" prefWidth="120.0" style="-fx-alignment: CENTER_RIGHT;" text="Revenue" />
+                        <TableColumn fx:id="colCost" prefWidth="120.0" style="-fx-alignment: CENTER_RIGHT;" text="COGS" />
+                        <TableColumn fx:id="colExpenses" prefWidth="120.0" style="-fx-alignment: CENTER_RIGHT;" text="Expenses" />
+                        <TableColumn fx:id="colProfit" prefWidth="120.0" style="-fx-alignment: CENTER_RIGHT;" text="Net Profit" />
+                        <TableColumn fx:id="colMargin" prefWidth="90.0" style="-fx-alignment: CENTER;" text="Margin %" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+
+            </VBox>
+
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

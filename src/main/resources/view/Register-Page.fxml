@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane xmlns="http://javafx.com/javafx/25"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="lk.ijse.hnhhigland.controller.RegisterPageFormController"
+           stylesheets="@../styles/registerPage.css"
+           styleClass="root">
+
+    <BorderPane maxWidth="1200" maxHeight="750">
+
+        <!-- Left Side - Image/Branding -->
+        <left>
+            <StackPane styleClass="left-panel" prefWidth="400" BorderPane.alignment="CENTER">
+                <VBox alignment="CENTER" spacing="20">
+                    <ImageView fitHeight="280" fitWidth="280" preserveRatio="true" pickOnBounds="true">
+                        <image>
+                            <Image url="@../image/cashier.jpeg" />
+                        </image>
+                    </ImageView>
+                    <Label text="HNH Highland" styleClass="brand-title">
+                        <font>
+                            <Font name="System Bold" size="32.0" />
+                        </font>
+                    </Label>
+                    <Label text="Point of Sale System" styleClass="brand-subtitle">
+                        <font>
+                            <Font size="16.0" />
+                        </font>
+                    </Label>
+                    <VBox alignment="CENTER" spacing="8">
+                        <padding>
+                            <Insets top="20" />
+                        </padding>
+                        <Label text="Create Your Account" styleClass="registration-info">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Label text="Join our team today!" styleClass="registration-subinfo">
+                            <font>
+                                <Font size="12.0" />
+                            </font>
+                        </Label>
+                    </VBox>
+                </VBox>
+            </StackPane>
+        </left>
+
+        <!-- Right Side - Registration Form -->
+        <center>
+            <VBox alignment="CENTER" spacing="20" styleClass="register-panel" maxWidth="450">
+                <padding>
+                    <Insets top="30" right="50" bottom="30" left="50" />
+                </padding>
+
+                <!-- Header -->
+                <VBox alignment="CENTER" spacing="8">
+                    <Label text="Create Account" styleClass="welcome-text">
+                        <font>
+                            <Font name="System Bold" size="28.0" />
+                        </font>
+                    </Label>
+                    <Label text="Fill in the details to register" styleClass="subtitle-text">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <!-- Form Fields -->
+                <VBox spacing="15" VBox.vgrow="ALWAYS">
+
+                    <!-- User ID Field -->
+                    <VBox spacing="6">
+                        <Label text="User ID" styleClass="field-label">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="txtUserId"
+                                   promptText="Enter User ID (e.g., U0001)"
+                                   styleClass="modern-text-field"
+                                   prefHeight="45">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </TextField>
+                    </VBox>
+
+                    <!-- Username Field -->
+                    <VBox spacing="6">
+                        <Label text="Username" styleClass="field-label">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="txtUserName"
+                                   promptText="Enter your username"
+                                   styleClass="modern-text-field"
+                                   prefHeight="45">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </TextField>
+                    </VBox>
+
+                    <!-- Password Field -->
+                    <VBox spacing="6">
+                        <Label text="Password" styleClass="field-label">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <PasswordField fx:id="txtUserPassword"
+                                       promptText="Enter your password"
+                                       styleClass="modern-text-field"
+                                       prefHeight="45">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </PasswordField>
+                    </VBox>
+
+                    <!-- Confirm Password Field -->
+                    <VBox spacing="6">
+                        <Label text="Confirm Password" styleClass="field-label">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <PasswordField fx:id="txtConfirmPassword"
+                                       promptText="Re-enter your password"
+                                       styleClass="modern-text-field"
+                                       prefHeight="45">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </PasswordField>
+                    </VBox>
+
+                    <!-- User Role ComboBox -->
+                    <VBox spacing="6">
+                        <Label text="User Role" styleClass="field-label">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="cmbUserRole"
+                                  promptText="Select User Role"
+                                  styleClass="modern-combo-box"
+                                  prefHeight="45"
+                                  maxWidth="Infinity">
+                        </ComboBox>
+                    </VBox>
+
+                    <!-- Register Button -->
+                    <Button fx:id="btnRegister"
+                            text="CREATE ACCOUNT"
+                            onAction="#btnRegister"
+                            styleClass="register-button"
+                            prefHeight="50"
+                            maxWidth="Infinity">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                        <VBox.margin>
+                            <Insets top="10" />
+                        </VBox.margin>
+                    </Button>
+                </VBox>
+
+                <!-- Footer -->
+                <HBox alignment="CENTER" spacing="5">
+                    <Label text="Already have an account?" styleClass="footer-text">
+                        <font>
+                            <Font size="12.0" />
+                        </font>
+                    </Label>
+                    <Label text="Login Here"
+                           onMouseClicked="#goToLogin"
+                           styleClass="link-label">
+                        <font>
+                            <Font size="12.0" />
+                        </font>
+                    </Label>
+                </HBox>
+            </VBox>
+        </center>
+
+    </BorderPane>
+
+    <!-- Notification Stack (if needed) -->
+    <StackPane fx:id="root" pickOnBounds="false" />
+
+</StackPane>

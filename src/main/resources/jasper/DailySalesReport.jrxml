@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="DailySalesReport" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="ec248a53-9d53-4ad4-aa8e-49f77252e83f">
+	<parameter name="ReportDate" class="java.lang.String"/>
+	<parameter name="TotalSales" class="java.lang.String"/>
+	<parameter name="TotalBills" class="java.lang.String"/>
+	<parameter name="AvgBill" class="java.lang.String"/>
+	<parameter name="TotalItems" class="java.lang.String"/>
+	<parameter name="CompanyName" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["HNH Highland"]]></defaultValueExpression>
+	</parameter>
+	<field name="billId" class="java.lang.String"/>
+	<field name="billTime" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="itemCount" class="java.lang.Integer"/>
+	<field name="totalAmount" class="java.lang.Double"/>
+	<field name="paymentStatus" class="java.lang.String"/>
+	<field name="cashier" class="java.lang.String"/>
+	<variable name="TotalRevenue" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{totalAmount}]]></variableExpression>
+	</variable>
+	<title>
+		<band height="100">
+			<staticText>
+				<reportElement x="0" y="0" width="535" height="30" uuid="a1cf7485-aac9-4d84-b0ef-151361d177e6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Daily Sales Report]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="35" width="535" height="20" uuid="d7ce1f83-c0d6-448a-ae6b-67be6dca6f43"/>
+				<textElement textAlignment="Center">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date: " + $P{ReportDate}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="65" width="130" height="30" backcolor="#E8F5E9" uuid="c3b09298-360f-440d-938f-e8db0c503238"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="5" y="67" width="120" height="12" uuid="00eedb2e-9388-4fc4-b10f-019689458ef2"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Total Sales]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="5" y="79" width="120" height="14" uuid="cc0a1751-4fcc-4167-aa89-fc3ed9fcf06f"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TotalSales}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="135" y="65" width="130" height="30" backcolor="#E3F2FD" uuid="66175b4c-2ad6-4ebb-8579-1a790122626e"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="140" y="67" width="120" height="12" uuid="0b763e13-0f10-4822-8e49-77ba04623945"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Total Bills]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="140" y="79" width="120" height="14" uuid="731d54e4-5608-4131-8140-8053e5112dcc"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TotalBills}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="270" y="65" width="130" height="30" backcolor="#FFF3E0" uuid="e2f2af11-4221-42f8-bd50-8a829c419848"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="275" y="67" width="120" height="12" uuid="b8b8895b-ff4c-49ed-b51a-80e42dc79f08"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Average Bill]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="275" y="79" width="120" height="14" uuid="5289f151-b966-47cf-ad40-b6c47144a964"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{AvgBill}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="405" y="65" width="130" height="30" backcolor="#F3E5F5" uuid="4ed76ecf-0fc9-4325-84eb-bebe879b3788"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="410" y="67" width="120" height="12" uuid="d013c98d-cd4c-4466-8370-8b89ae278ba5"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Total Items]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="79" width="120" height="14" uuid="9c306880-48eb-497d-bdf5-a22a36727bc3"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TotalItems}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="25">
+			<rectangle>
+				<reportElement x="0" y="0" width="535" height="25" backcolor="#3B82F6" uuid="98d296f8-2692-4a36-b736-5e3589b65786"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="5" width="60" height="15" forecolor="#FFFFFF" uuid="a66bc651-d9de-4724-aac5-0dd56fb16664"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bill ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="5" width="60" height="15" forecolor="#FFFFFF" uuid="70f30f71-b202-4d19-ae7d-28268948d74d"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Time]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="5" width="120" height="15" forecolor="#FFFFFF" uuid="33664fd1-b215-4529-a1d7-3fd48bd74a09"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="5" width="50" height="15" forecolor="#FFFFFF" uuid="5911b67c-4777-4d95-a22e-1de053d00ac7"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Items]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="290" y="5" width="80" height="15" forecolor="#FFFFFF" uuid="c8cb0068-b8c1-4378-999e-56134b4bcda5"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Amount]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="370" y="5" width="70" height="15" forecolor="#FFFFFF" uuid="19a63309-8cc4-4b61-9271-539fa5ee49b5"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="5" width="95" height="15" forecolor="#FFFFFF" uuid="d93c86c3-0b3e-47da-962e-a2dc2c9dcb57"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cashier]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="60" height="20" uuid="06eddb90-51df-4032-a99c-f928d2a325d1"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{billId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="0" width="60" height="20" uuid="90d50683-633b-4d4c-8239-0206724667bb"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{billTime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="0" width="120" height="20" uuid="8b0be3e3-4424-45ea-837c-63e4bd93cffb"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="0" width="50" height="20" uuid="539c6ecd-f8fc-4060-b449-bf0d627e7dac"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{itemCount}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="290" y="0" width="80" height="20" uuid="962db348-027e-4c1a-9cb1-f9cff7dc055c"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Rs." + $F{totalAmount}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="0" width="70" height="20" uuid="b1bbabae-9629-43f7-9b61-c3391e6e2b55"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{paymentStatus}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="440" y="0" width="95" height="20" uuid="b860c80a-f6f9-40da-a2e0-fad489d58ac7"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[$F{cashier}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="19" width="535" height="1" forecolor="#CCCCCC" uuid="32b96a0c-a891-41d2-8bd7-6dfff939869a"/>
+			</line>
+		</band>
+	</detail>
+	<summary>
+		<band height="40">
+			<rectangle>
+				<reportElement x="290" y="10" width="245" height="25" backcolor="#10B981" uuid="481bc031-d8cb-46d0-ad36-60ccfa41e6c3"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="295" y="15" width="100" height="15" uuid="0b1788af-5812-41a3-ae48-a7ca617bffa2"/>
+				<text><![CDATA[Total Revenue:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="395" y="15" width="135" height="15" uuid="420bab09-7f32-408e-b1f4-49a45ba0d822"/>
+				<textFieldExpression><![CDATA["Rs. " + $V{TotalRevenue}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

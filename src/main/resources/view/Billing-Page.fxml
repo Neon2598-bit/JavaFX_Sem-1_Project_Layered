@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="565.0" prefWidth="798.0" style="-fx-background-color: linear-gradient(to bottom right, #0F172A, #1E293B);" stylesheets="@../styles/inventory_style.css, @../styles/combo-box-style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.hnhhigland.controller.BillingPageFormController">
+
+    <!-- Main Container -->
+    <VBox spacing="25.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+        </padding>
+
+        <!-- Header Section -->
+        <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+            </padding>
+            <effect>
+                <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+            </effect>
+            <children>
+                <Label text="Bill Management" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="42.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#3B82F6" radius="20.0" spread="0.5" />
+                    </effect>
+                </Label>
+                <Label text="Create and manage customer bills" textFill="#94A3B8">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+
+        <!-- Main Content Section -->
+        <HBox spacing="25.0" VBox.vgrow="ALWAYS">
+
+            <!-- Left Side - Bill Details Form -->
+            <VBox spacing="25.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+                </effect>
+
+                <Label text="Bill Information" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+
+                <!-- Bill Details Grid -->
+                <GridPane hgap="25.0" vgap="25.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="150.0" prefWidth="180.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200.0" />
+                    </columnConstraints>
+
+                    <!-- Bill ID -->
+                    <Label text="Bill ID" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbBillID" editable="true" maxWidth="Infinity" prefHeight="45.0" promptText="Select ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 15px;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <!-- User ID -->
+                    <Label text="User ID" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="txtUserID" maxWidth="Infinity" prefHeight="45.0" promptText="User ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 15px;" styleClass="custom-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <!-- Customer ID -->
+                    <Label text="Customer ID" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="cmbCustomerID" maxWidth="Infinity" prefHeight="45.0" promptText="Select ID" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1; -fx-font-size: 15px;" styleClass="custom-combo-box" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <!-- Bill Date -->
+                    <Label text="Bill Date" textFill="#94A3B8" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                    </Label>
+                    <DatePicker fx:id="dtpBillDate" maxWidth="Infinity" prefHeight="45.0" promptText="Bill date" style="-fx-background-color: #1E293B; -fx-text-fill: white; -fx-prompt-text-fill: #64748B; -fx-background-radius: 8; -fx-border-color: #475569; -fx-border-radius: 8; -fx-border-width: 1;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+            </VBox>
+
+            <!-- Right Side - Action Buttons -->
+            <VBox prefWidth="260.0" spacing="20.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+                <padding>
+                    <Insets bottom="30.0" left="25.0" right="25.0" top="30.0" />
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2" />
+                </effect>
+
+                <Label text="Actions" textFill="#FFFFFF">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+
+                <!-- Action Buttons -->
+                <VBox alignment="TOP_CENTER" spacing="18.0" VBox.vgrow="ALWAYS">
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnGenerateBill" prefHeight="55.0" style="-fx-background-color: linear-gradient(to right, #8B5CF6, #7C3AED); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 15;" styleClass="glass-button" text="Generate Bill">
+                        <effect>
+                            <DropShadow color="#8B5CF650" radius="8.0" spread="0.3" />
+                        </effect>
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnSaveBillDetails" prefHeight="55.0" style="-fx-background-color: linear-gradient(to right, #10B981, #059669); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 15;" styleClass="glass-button" text="Save Bill">
+                        <effect>
+                            <DropShadow color="#10B98150" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnUpdateBillDetails" prefHeight="55.0" style="-fx-background-color: linear-gradient(to right, #3B82F6, #2563EB); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 15;" styleClass="glass-button" text="Update Bill">
+                        <effect>
+                            <DropShadow color="#3B82F650" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnDeleteBillDetails" prefHeight="55.0" style="-fx-background-color: linear-gradient(to right, #EF4444, #DC2626); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 15;" styleClass="glass-button" text="Delete Bill">
+                        <effect>
+                            <DropShadow color="#EF444450" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                    <!-- Spacer -->
+                    <VBox VBox.vgrow="ALWAYS" />
+
+                    <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#btnClearFields" prefHeight="50.0" style="-fx-background-color: linear-gradient(to right, #64748B, #475569); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 15;" styleClass="glass-button" text="Clear">
+                        <effect>
+                            <DropShadow color="#64748B50" radius="8.0" spread="0.3" />
+                        </effect>
+                    </Button>
+
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+
+        <!-- Info Box at Bottom -->
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 12; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 12;">
+            <padding>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-size: 24px;" text="💡" />
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Quick Tip" textFill="#FFFFFF">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Label text="Generate bill to create a new transaction record for customers" textFill="#94A3B8" wrapText="true">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+    </VBox>
+
+</AnchorPane>

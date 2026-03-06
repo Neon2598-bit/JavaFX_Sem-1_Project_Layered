@@ -1,0 +1,32 @@
+.custom-combo-box {
+    -fx-text-fill: white;
+}
+
+.custom-combo-box .list-cell {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+}
+
+.custom-combo-box .list-view {
+    -fx-background-color: #1E293B;
+}
+
+.custom-combo-box .list-cell:hover {
+    -fx-background-color: #334155;
+    -fx-text-fill: white;
+}
+
+.custom-combo-box .combo-box-popup .list-view {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #475569;
+}
+
+.custom-combo-box .combo-box-popup .list-view .list-cell {
+    -fx-text-fill: white;
+}
+
+.custom-combo-box .combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #3B82F6;
+    -fx-text-fill: white;
+}

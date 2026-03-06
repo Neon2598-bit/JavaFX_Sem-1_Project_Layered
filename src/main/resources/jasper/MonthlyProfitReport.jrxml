@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.21.5-74d586df47b25dbd05bd0957999819196e59934a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MonthlyProfitReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="80c01922-fe34-4ea4-af4d-6e1de8b5ad6c">
+	<parameter name="month" class="java.lang.String"/>
+	<parameter name="year" class="java.lang.String"/>
+	<parameter name="totalRevenue" class="java.lang.String"/>
+	<parameter name="totalCost" class="java.lang.String"/>
+	<parameter name="totalExpenses" class="java.lang.String"/>
+	<parameter name="netProfit" class="java.lang.String"/>
+	<parameter name="avgDailyProfit" class="java.lang.String"/>
+	<parameter name="profitMargin" class="java.lang.String"/>
+	<parameter name="bestDay" class="java.lang.String"/>
+	<field name="date" class="java.lang.String"/>
+	<field name="dayOfWeek" class="java.lang.String"/>
+	<field name="revenueFormatted" class="java.lang.String"/>
+	<field name="costFormatted" class="java.lang.String"/>
+	<field name="expensesFormatted" class="java.lang.String"/>
+	<field name="profitFormatted" class="java.lang.String"/>
+	<field name="marginFormatted" class="java.lang.String"/>
+	<title>
+		<band height="216">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="30" uuid="504c3626-0347-4d71-8268-4bf8cd65a0a1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="22" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Monthly Profit Report]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="45" width="555" height="20" uuid="d023e334-f2f1-4f59-ba13-9a5460367ad7"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{month} + " " + $P{year}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="70" width="555" height="1" uuid="d6c5aee7-afa5-46ac-9fbe-5077a89a9e8b"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="80" width="555" height="20" uuid="03924ef9-d72a-4947-bc93-93b4fa527528"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Financial Summary]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="110" width="150" height="20" uuid="d764f2ec-d61a-44e3-bff3-e440dd612eab"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total Revenue:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="110" width="100" height="20" uuid="537939fc-a839-47d4-b17a-75c892c095fb"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{totalRevenue}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="110" width="100" height="20" uuid="89aa94c3-7a01-46bc-89f1-19eddb503483"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total COGS:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="450" y="110" width="100" height="20" uuid="69320b83-ee50-41b4-a41e-f806b71d7353"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{totalCost}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="135" width="150" height="20" uuid="41de443f-eb23-428a-8278-53e757d1c170"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total Expenses:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="135" width="100" height="20" uuid="5e36d855-d130-4f41-a8be-9ee9453de0fe"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{totalExpenses}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="135" width="100" height="20" uuid="4ee54062-49de-4c03-bae1-89d4844efd28"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Net Profit:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="450" y="135" width="100" height="20" uuid="d70ef7a5-e337-447b-be45-1e2cf9eed5e8"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{netProfit}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="50" y="160" width="150" height="20" uuid="8a1b4641-25a0-47e2-9bbd-a3f4be372386"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Avg Daily Profit:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="200" y="160" width="100" height="20" uuid="c873ce14-bb1b-4834-a449-e189d0cc1dc0"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{avgDailyProfit}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="350" y="160" width="100" height="20" uuid="9ef0cc46-ba43-46eb-803f-5739a0ff37ba"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Profit Margin:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="450" y="160" width="100" height="20" uuid="25284d0a-1b91-4bfc-ac14-97ab91652884"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$P{profitMargin}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="180" y="185" width="100" height="20" uuid="d5494424-9cee-4955-b5f0-21516d0f445f"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Best Profit Day:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="280" y="185" width="100" height="20" uuid="464be4da-3bd4-41f3-9ed5-597aa3cec806"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{bestDay}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="56">
+			<staticText>
+				<reportElement x="0" y="10" width="555" height="20" uuid="375ab8cc-8bea-42ec-bf01-db8652d986fd"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Daily Profit Breakdown]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="30" width="70" height="20" backcolor="#CCCCCC" uuid="ff95aff8-1dd1-4c80-844f-ff2bd7b32630"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="70" y="30" width="60" height="20" backcolor="#CCCCCC" uuid="99f55e91-2823-4bc6-bf66-f82104f6962f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Day]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="130" y="30" width="85" height="20" backcolor="#CCCCCC" uuid="3a95e8ff-c37d-4ac5-96b4-569ff936390c"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revenue]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="215" y="30" width="85" height="20" backcolor="#CCCCCC" uuid="cfe22aee-adb7-4b4d-88bf-92a81dcb2b3d"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[COGS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="300" y="30" width="85" height="20" backcolor="#CCCCCC" uuid="84492bd6-dee2-4ee6-a851-4a0f1c10b6e6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Expenses]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="385" y="30" width="90" height="20" backcolor="#CCCCCC" uuid="edc0f0c8-cc1c-49fd-8668-e6e5fc624d1b"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Net Profit]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="475" y="30" width="80" height="20" backcolor="#CCCCCC" uuid="17487c1e-1d27-4a0b-95a2-f45612967e98"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Margin %]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="29">
+			<textField>
+				<reportElement x="0" y="0" width="70" height="20" uuid="17bd4857-1bd9-4c94-9e17-d8fc1e04e247"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="0" width="60" height="20" uuid="17639f75-13e3-4760-a1d8-83d158b211c2"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dayOfWeek}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="0" width="85" height="20" uuid="2f07dd20-db0b-4409-9f12-285d7a393c72"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{revenueFormatted}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="215" y="0" width="85" height="20" uuid="70e48dc3-d5b3-483c-a9ca-72ee49b4082f"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{costFormatted}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="300" y="0" width="85" height="20" uuid="4882f739-2ebc-4146-ad29-6a4ec0a6a577"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{expensesFormatted}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="385" y="0" width="90" height="20" uuid="6491a1e7-153a-481c-8ae3-a681843a6ad6"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{profitFormatted}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="475" y="0" width="80" height="20" uuid="14a3011b-fad9-4fd7-ac87-ed5023e2b9ee"/>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{marginFormatted}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="39">
+			<textField>
+				<reportElement x="450" y="10" width="100" height="20" uuid="897db598-72ae-49d0-a476-8c2e47e9bc24"/>
+				<textElement textAlignment="Right">
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement x="0" y="10" width="200" height="20" uuid="75f9ee97-3395-4473-8459-6f29b045dd0d"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

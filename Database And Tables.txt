@@ -1,0 +1,118 @@
+create Database HNH_Highland_System;
+Use HNH_Highland_System;
+
+Create table Customer (
+    customer_id VARCHAR(15) PRIMARY KEY,
+    customer_name VARCHAR(40) NOT NULL,
+    customer_address VARCHAR(40) NOT NULL,
+    customer_phone VARCHAR(30) NOT NULL,
+    customer_description VARCHAR(40) -- Normal Customers, Loaned Item Customers
+);
+
+create table User (
+    user_id VARCHAR(15) PRIMARY KEY,
+    user_name VARCHAR(40) NOT NULL,
+    user_password VARCHAR(40) NOT NULL,
+    user_role VARCHAR(20) NOT NULL -- Owner, Cashier
+);
+
+create table Supplier (
+    supplier_id VARCHAR(15) PRIMARY KEY,
+    supplier_name VARCHAR(40) NOT NULL,
+    supplier_address VARCHAR(40) NOT NULL,
+    supplier_phone VARCHAR(30) NOT NULL
+);
+
+create table Category (
+    category_id VARCHAR(15) PRIMARY KEY,
+    category_name VARCHAR(40) NOT NULL
+);
+
+create table Product (
+    item_id VARCHAR(15) PRIMARY KEY,
+    item_name VARCHAR(40) NOT NULL, -- Yoghurt, Ice Cream, Milk Powder, Goulab Jaobun, Hakuru, Tofy
+    item_unit_price DECIMAL(10,2) NOT NULL,
+    item_cost_price DECIMAL(10,2) NOT NULL,
+    item_category VARCHAR(15) NOT NULL,
+    qty INT NOT NULL,
+    re_order_level INT NOT NULL,
+    FOREIGN KEY (item_category) REFERENCES Category(category_id)
+);
+
+create table Bill (
+    bill_id VARCHAR(15) PRIMARY KEY,
+    bill_date DATE NOT NULL,
+    bill_customer_id VARCHAR(15) NOT NULL,
+    bill_user_id VARCHAR(15) NOT NULL,
+    FOREIGN KEY (bill_customer_id) REFERENCES Customer(customer_id),
+    FOREIGN KEY (bill_user_id) REFERENCES User(user_id)
+);
+
+create table Sale_Item (
+    bill_id VARCHAR(15) NOT NULL,
+    item_id VARCHAR(15) NOT NULL,
+    qty INT NOT NULL,
+    sub_total DECIMAL(10,2) NOT NULL,
+    cost_price DECIMAL (10,2) NOT NULL,
+    discount_amount DECIMAL (10,2),-- One item total price
+    total_amount DECIMAL(10,2) NOT NULL, -- Full bill price
+    PRIMARY KEY (bill_id, item_id),
+    FOREIGN KEY (bill_id) REFERENCES Bill(bill_id),
+    FOREIGN KEY (item_id) REFERENCES Product(item_id)
+);
+
+create table Sup_Item (
+    item_supplier_id VARCHAR(15) NOT NULL,
+    sup_item_id VARCHAR(15) NOT NULL,
+    unit_Price DECIMAL(10,2) NOT NULL,
+    PRIMARY KEY (item_supplier_id, sup_item_id),
+    FOREIGN KEY (item_supplier_id) REFERENCES Supplier(supplier_id),
+    FOREIGN KEY (sup_item_id) REFERENCES Product(item_id)
+);
+
+CREATE TABLE Purchase (
+    purchase_id VARCHAR(15) PRIMARY KEY,
+    supplier_id VARCHAR(15) NOT NULL,
+    purchase_date DATE NOT NULL,
+    user_id VARCHAR(15), -- who recorded the purchase
+    FOREIGN KEY (supplier_id) REFERENCES Supplier(supplier_id),
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
+);
+
+CREATE TABLE Purchase_Item (
+    purchase_id VARCHAR(15) NOT NULL,
+    item_id VARCHAR(15) NOT NULL,
+    qty INT NOT NULL,
+    unit_cost DECIMAL(10,2) NOT NULL,  -- actual cost paid for this batch
+    sub_total DECIMAL(12,2) NOT NULL,
+    PRIMARY KEY (purchase_id, item_id),
+    FOREIGN KEY (purchase_id) REFERENCES Purchase(purchase_id),
+    FOREIGN KEY (item_id) REFERENCES Product(item_id)
+);
+
+CREATE TABLE Payment (
+    payment_id VARCHAR(15) PRIMARY KEY,
+    payment_type VARCHAR(20) NOT NULL, -- 'Supplier','Expense','Bill'
+    total_payment DECIMAL(9,2) NOT NULL,
+    paid_amount DECIMAL(9,2),
+    pending_amount DECIMAL(9,2),
+    payment_date DATE NOT NULL,
+    user_id VARCHAR(15),
+    bill_id VARCHAR(15),       -- nullable
+    purchase_id VARCHAR(15),   -- nullable: set when paying a purchase
+    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (bill_id) REFERENCES Bill(bill_id),
+    FOREIGN KEY (purchase_id) REFERENCES Purchase(purchase_id)
+);
+
+CREATE TABLE Expense (
+    expense_id VARCHAR(15) PRIMARY KEY,
+    payment_id VARCHAR(15) NOT NULL, -- every expense must have a payment
+    expense_type VARCHAR(30),
+    amount DECIMAL(12,2) NOT NULL,
+    expense_date DATE NOT NULL,
+    description VARCHAR(200),
+    user_id VARCHAR(15),
+    FOREIGN KEY (payment_id) REFERENCES Payment(payment_id),
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
+);

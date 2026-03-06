@@ -1,0 +1,59 @@
+.btn {
+    /* Converted variables to normal JavaFX properties */
+    -fancy-button-gradient-0: #8d49fd;
+    -fancy-button-gradient-50: #7f56f3;
+    -fancy-button-gradient-100: #5691f3;
+    -fancy-button-inner-shadow-top: rgba(233, 209, 255, 0.2);
+    -fancy-button-inner-shadow-top-lg: rgba(9, 12, 60, 0.1);
+    -fancy-button-inner-shadow-bottom: rgba(137, 222, 246, 0.3);
+    -fancy-button-shine-top: #e9d1ff;
+    -fancy-button-shine-bottom: #adfff9;
+
+    -fx-font-weight: 500;
+    -fx-font-size: 15px;
+    -fx-text-fill: #ffffff;
+
+    /* JavaFX does not support text-shadow fully; using effect */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+
+    -fx-padding: 0;
+    -fx-background-radius: 25px;
+    -fx-background-insets: 0;
+    -fx-cursor: hand;
+
+    /* Gradient background */
+    -fx-background-color:
+            linear-gradient(
+                    to bottom,
+                    #8d49fd 0%,
+                    #7f56f3 50%,
+                    #5691f3 100%
+            );
+
+    /* Box shadows → converted using JavaFX effects */
+    -fx-effect:
+            dropshadow(gaussian, rgba(9,12,60,0.15), 12, 0, 0, 4),
+            dropshadow(gaussian, rgba(9,12,60,0.15), 8, 0, 0, 2),
+}
+
+/* JavaFX does NOT support ::before or ::after pseudo-elements.
+   So these cannot be directly converted.
+   To apply such effects, you MUST wrap button content inside extra panes in FXML.
+*/
+
+.btn:hover {
+    /* Hover brightness simulation */
+    -fx-opacity: 0.95;
+}
+
+.btn .label {
+    /* Simulating your inner shine */
+    -fx-background-color:
+            linear-gradient(
+                    to bottom,
+                    #e9d1ff,
+                    transparent 8px
+            );
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 25px;
+}

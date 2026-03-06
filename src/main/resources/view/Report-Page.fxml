@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.effect.DropShadow?>
+
+<AnchorPane style="-fx-background-color: linear-gradient(to bottom right, #0F172A, #1E293B);" stylesheets="@../styles/ReportButton.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.hnhhigland.controller.ReportPageFormController">
+
+    <!-- Main VBox that grows with window -->
+    <VBox spacing="40.0" alignment="TOP_CENTER" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <padding>
+            <Insets top="40.0" bottom="40.0" left="40.0" right="40.0"/>
+        </padding>
+
+        <children>
+            <!-- Header Section -->
+            <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;">
+                <padding>
+                    <Insets top="30.0" bottom="30.0" left="40.0" right="40.0"/>
+                </padding>
+                <effect>
+                    <DropShadow color="#00000050" radius="10.0" spread="0.2"/>
+                </effect>
+                <children>
+                    <Label contentDisplay="CENTER" text="Report Management" textAlignment="CENTER" textFill="#FFFFFF">
+                        <font>
+                            <Font name="System Bold" size="42.0" />
+                        </font>
+                        <effect>
+                            <DropShadow color="#3B82F6" radius="20.0" spread="0.5"/>
+                        </effect>
+                    </Label>
+                    <Label text="Generate and view business reports" textFill="#94A3B8">
+                        <font>
+                            <Font size="16.0" />
+                        </font>
+                    </Label>
+                </children>
+            </VBox>
+
+            <!-- Report Cards Section -->
+            <VBox spacing="25.0" alignment="CENTER" VBox.vgrow="ALWAYS">
+                <padding>
+                    <Insets top="20.0"/>
+                </padding>
+
+                <children>
+                    <!-- Daily Sales Report Card -->
+                    <VBox spacing="15.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 15;" maxWidth="600.0">
+                        <padding>
+                            <Insets top="25.0" bottom="25.0" left="30.0" right="30.0"/>
+                        </padding>
+                        <effect>
+                            <DropShadow color="#00000050" radius="10.0" spread="0.2"/>
+                        </effect>
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                <children>
+                                    <!-- Icon Circle -->
+                                    <VBox alignment="CENTER" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: linear-gradient(to bottom right, #3B82F6, #2563EB); -fx-background-radius: 30;">
+                                        <effect>
+                                            <DropShadow color="#3B82F650" radius="8.0" spread="0.3"/>
+                                        </effect>
+                                        <children>
+                                            <Label text="📊" style="-fx-font-size: 28px;"/>
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Report Info -->
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                        <children>
+                                            <Label text="Daily Sales Report" textFill="#FFFFFF">
+                                                <font>
+                                                    <Font name="System Bold" size="22.0"/>
+                                                </font>
+                                            </Label>
+                                            <Label text="View daily sales transactions and revenue analysis" textFill="#94A3B8" wrapText="true">
+                                                <font>
+                                                    <Font size="13.0"/>
+                                                </font>
+                                            </Label>
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <Button mnemonicParsing="false" onAction="#btnDailySales" prefHeight="50.0" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #3B82F6, #2563EB); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 16;" text="Generate Daily Sales Report">
+                                <effect>
+                                    <DropShadow color="#3B82F650" radius="8.0" spread="0.3"/>
+                                </effect>
+                            </Button>
+                        </children>
+                    </VBox>
+
+                    <!-- Monthly Profit Report Card -->
+                    <VBox spacing="15.0" style="-fx-background-color: rgba(30, 41, 59, 0.6); -fx-background-radius: 15; -fx-border-color: #10B981; -fx-border-width: 1; -fx-border-radius: 15;" maxWidth="600.0">
+                        <padding>
+                            <Insets top="25.0" bottom="25.0" left="30.0" right="30.0"/>
+                        </padding>
+                        <effect>
+                            <DropShadow color="#00000050" radius="10.0" spread="0.2"/>
+                        </effect>
+                        <children>
+                            <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                <children>
+                                    <!-- Icon Circle -->
+                                    <VBox alignment="CENTER" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: linear-gradient(to bottom right, #10B981, #059669); -fx-background-radius: 30;">
+                                        <effect>
+                                            <DropShadow color="#10B98150" radius="8.0" spread="0.3"/>
+                                        </effect>
+                                        <children>
+                                            <Label text="💰" style="-fx-font-size: 28px;"/>
+                                        </children>
+                                    </VBox>
+
+                                    <!-- Report Info -->
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                        <children>
+                                            <Label text="Monthly Profit Calculation" textFill="#FFFFFF">
+                                                <font>
+                                                    <Font name="System Bold" size="22.0"/>
+                                                </font>
+                                            </Label>
+                                            <Label text="Calculate monthly profit margins and business performance" textFill="#94A3B8" wrapText="true">
+                                                <font>
+                                                    <Font size="13.0"/>
+                                                </font>
+                                            </Label>
+                                        </children>
+                                    </VBox>
+                                </children>
+                            </HBox>
+
+                            <Button mnemonicParsing="false" onAction="#btnMonthlyProfit" prefHeight="50.0" maxWidth="Infinity" style="-fx-background-color: linear-gradient(to right, #10B981, #059669); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-font-size: 16;" text="Generate Monthly Profit Report">
+                                <effect>
+                                    <DropShadow color="#10B98150" radius="8.0" spread="0.3"/>
+                                </effect>
+                            </Button>
+                        </children>
+                    </VBox>
+
+                    <!-- Quick Stats Info Box -->
+                    <HBox spacing="20.0" alignment="CENTER" style="-fx-background-color: rgba(59, 130, 246, 0.1); -fx-background-radius: 12; -fx-border-color: #3B82F6; -fx-border-width: 1; -fx-border-radius: 12;" maxWidth="600.0">
+                        <padding>
+                            <Insets top="20.0" bottom="20.0" left="25.0" right="25.0"/>
+                        </padding>
+                        <children>
+                            <Label text="💡" style="-fx-font-size: 24px;"/>
+                            <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                <children>
+                                    <Label text="Quick Tip" textFill="#FFFFFF">
+                                        <font>
+                                            <Font name="System Bold" size="14.0"/>
+                                        </font>
+                                    </Label>
+                                    <Label text="Select the report type above to generate detailed business insights" textFill="#94A3B8" wrapText="true">
+                                        <font>
+                                            <Font size="12.0"/>
+                                        </font>
+                                    </Label>
+                                </children>
+                            </VBox>
+                        </children>
+                    </HBox>
+                </children>
+            </VBox>
+        </children>
+    </VBox>
+</AnchorPane>

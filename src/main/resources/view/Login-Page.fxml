@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane styleClass="root" stylesheets="@../styles/loginPage.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.hnhhigland.controller.LoginPageFormController">
+
+    <BorderPane maxHeight="700" maxWidth="1200">
+
+        <!-- Left Side - Image/Branding -->
+        <left>
+            <StackPane prefWidth="400" styleClass="left-panel" BorderPane.alignment="CENTER">
+                <VBox alignment="CENTER" spacing="20">
+                    <ImageView fitHeight="300" fitWidth="300" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@../image/cashier.jpeg" />
+                        </image>
+                    </ImageView>
+                    <Label styleClass="brand-title" text="HNH Highland">
+                        <font>
+                            <Font name="System Bold" size="32.0" />
+                        </font>
+                    </Label>
+                    <Label styleClass="brand-subtitle" text="Point of Sale System">
+                        <font>
+                            <Font size="16.0" />
+                        </font>
+                    </Label>
+                </VBox>
+            </StackPane>
+        </left>
+
+        <!-- Right Side - Login Form -->
+        <center>
+            <VBox alignment="CENTER" maxWidth="450" spacing="25" styleClass="login-panel">
+                <padding>
+                    <Insets bottom="40" left="50" right="50" top="40" />
+                </padding>
+
+                <!-- Header -->
+                <VBox alignment="CENTER" spacing="10">
+                    <Label styleClass="welcome-text" text="Welcome Back!">
+                        <font>
+                            <Font name="System Bold" size="28.0" />
+                        </font>
+                    </Label>
+                    <Label styleClass="subtitle-text" text="Please login to your account">
+                        <font>
+                            <Font size="14.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <!-- Form Fields -->
+                <VBox spacing="20" VBox.vgrow="ALWAYS">
+                    <VBox spacing="8">
+                        <Label styleClass="field-label" text="Username">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <TextField fx:id="txtUserName" prefHeight="45" promptText="Enter your username" styleClass="modern-text-field">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </TextField>
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <Label styleClass="field-label" text="Password">
+                            <font>
+                                <Font size="13.0" />
+                            </font>
+                        </Label>
+                        <PasswordField fx:id="txtUserPassword" prefHeight="45" promptText="Enter your password" styleClass="modern-text-field">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </PasswordField>
+                    </VBox>
+
+                    <HBox alignment="CENTER_RIGHT" />
+
+                    <Button fx:id="btnLogin" maxWidth="Infinity" onAction="#btnLogin" prefHeight="50" styleClass="login-button" text="LOGIN">
+                        <font>
+                            <Font name="System Bold" size="16.0" />
+                        </font>
+                    </Button>
+                </VBox>
+
+                <!-- Footer -->
+                <HBox alignment="CENTER" spacing="5">
+                    <Label styleClass="footer-text" text="Don't have an account?">
+                        <font>
+                            <Font size="12.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="registerAccount" onMouseClicked="#registerAccount" styleClass="link-label" text="Contact Admin">
+                        <font>
+                            <Font size="12.0" />
+                        </font>
+                    </Label>
+                </HBox>
+            </VBox>
+        </center>
+
+    </BorderPane>
+
+    <!-- Notification Stack (if needed) -->
+    <StackPane fx:id="root" pickOnBounds="false" />
+
+</StackPane>
